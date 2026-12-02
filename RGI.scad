@@ -1051,7 +1051,7 @@ module render() {
                 
                 translate([-buckle_case_length/2, depth_mm/2-wall_mm/2+30, generic_component_default_height/2+(dt_height)/2])
                 rotate([180,0,0])
-                PI_faceplate(generic_component_default_height);
+                blank_face_plate(generic_component_default_height);
                 
                 translate([40,0,0])
                 color("#E4A706")
@@ -1081,7 +1081,7 @@ module render() {
                 
                 translate([-buckle_case_length/2+200, depth_mm/2-wall_mm/2, generic_component_default_height/2+(dt_height)/2])
                 rotate([180,0,0])
-                PI_faceplate(generic_component_default_height);
+                blank_face_plate(generic_component_default_height);
                 
                 translate([200,0,0])
                 color("#97CDD8")
