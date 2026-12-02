@@ -786,34 +786,6 @@ module blank_face_plate(height_mm) {
                    }
 }
 
-//module PI_logosvg() {
-//    rotate([90,180,0])
-//    linear_extrude(height = 0.5)
-//    scale(logo_scale)
-//        import("PI_logo.svg", center = true);
-//}
-
-module PI_logoPNG(height_mm) {
-      
-    logo_scale_factor = min(height_mm / 55, 1);
-  
-    rotate([90,180,0])
-        scale([logo_scale_x*logo_scale_factor,logo_scale_y*logo_scale_factor,logo_scale_z])
-            color("#388548",1)
-            surface(file="PI_logo.png",center=true);
-}
-module PI_faceplate(height_mm) {
-
-    union() {
-        color("#E3BC6D",.75)
-        blank_face_plate(height_mm);
-
-        translate([0, -wall_mm/2+.01, 0])
-            PI_logoPNG(height_mm);
-
-    }
-
-}
 module LED_cutout(){
     translate([0,wall_mm/2+.1,0])
     rotate([90,0,0])
@@ -1027,7 +999,7 @@ module render() {
             if (RENDER_FACE){
                 translate([-buckle_case_length/2, depth_mm/2-wall_mm/2, generic_component_default_height/2+(dt_height)/2])
                 rotate([180,0,0])
-                PI_faceplate(generic_component_default_height);
+                blank_face_plate(generic_component_default_height);
             }
             // Exploded Preview
             if (EXAMPLE_EXPLODED){
