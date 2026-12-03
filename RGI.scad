@@ -21,10 +21,12 @@ include <BOSL2/joiners.scad>
 
 
 RENDER = 1;
+PI_LOGO = 0;
+PUB_INV_LOGO = 1;
 EXAMPLE_EXPLODED = 0; // render exploded sample components
 EXAMPLE_ASSEMBLED = 0; // render example assebled components
 RENDER_BOTTOM = 0;
-RENDER_TOP = 0;
+RENDER_TOP = 1;
 RENDER_FACE = 0;
 RENDER_FIT_TEST = 0;
 RENDER_FIRST = 0;
@@ -79,11 +81,9 @@ anchor_ri_ns=anchor_ri*GLOBAL_SCALE_DOWN;
 
 faceplate_margin_mm=0.2;
 
-//logo_scale_svg = 0.5;
-logo_scale_x = 0.01;
-logo_scale_y = 0.01;
-logo_scale_z = 0.01;
-logo_height_mm = 0.5;
+logo_height_mm = 1;
+logo_dim_x = 9;
+logo_dim_y = 9;
 
 // These concern chamfering
 cap_margin_mm = 4;
@@ -641,23 +641,23 @@ module generic_female_buckle(height_mm) {
 
 
 module PubInv_logo(){
-    rotate([90,0,90])
-        linear_extrude(height = logo_height_mm)
-            resize([10,10], auto=true)
-                import("RSVG_LOGO_PUBINV.svg", center=true);
+    rotate([90,0,-90])
+    linear_extrude(height = logo_height_mm)
+    resize([logo_dim_x,logo_dim_y], auto=true)
+    import("RSVG_LOGO_PUBINV.svg", center=true);
     
     }
 
 module PI_logo(){
-    rotate([90,0,90])
-        linear_extrude(height = logo_height_mm)
-            resize([10,10], auto=true)
-                import("RSVG_LOGO_PI.svg", center=true);
+    rotate([90,0,-90])
+    color("#97CDD8")
+    linear_extrude(height = logo_height_mm)
+    resize([logo_dim_x,logo_dim_y], auto=true)
+    import("RSVG_LOGO_PI.svg", center=true);
     
     }
 module top_end_plate(
 ) {
-
     difference() {
         translate([(-prong_length-clip_clasp_length)/2,0,0])
         intersection() {
@@ -695,8 +695,18 @@ module top_end_plate(
     }    else {
     male_buckle();
               }
-    PI_logo();         
-    
+              
+    if (PI_LOGO) {         
+    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    PI_logo();
+    }   else{
+            }  
+    if (PUB_INV_LOGO) {         
+    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    PubInv_logo();
+    }   else{
+            } 
+          
 }
 
 
@@ -1092,5 +1102,3 @@ if (USE_RENDER_KNIFE) {
 } else {
     render();
 }
-
-PI_logo();
