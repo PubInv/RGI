@@ -27,10 +27,10 @@ EXAMPLE_EXPLODED = 0; // render exploded sample components
 EXAMPLE_ASSEMBLED = 0; // render example assebled components
 RENDER_BOTTOM = 0;
 RENDER_TOP = 1;
-RENDER_FACE = 0;
+RENDER_FACE = 1;
 RENDER_FIT_TEST = 0;
-RENDER_FIRST = 0;
-RENDER_SECOND = 1;
+RENDER_FIRST = 1;
+RENDER_SECOND = 0;
 RENDER_MALE_BUCKLE=0;
 RENDER_FEMALE_BUCKLE=0;
 USE_RENDER_KNIFE = 0;
@@ -638,8 +638,7 @@ module generic_female_buckle(height_mm) {
     rotate([0,0,180])
     finger_indentation();
 }
-
-
+    
 module PubInv_logo(){
     rotate([90,0,-90])
     color("#003e00")
@@ -698,12 +697,12 @@ if (V_PRONGS) {
               }
               
 if (PI_LOGO) {         
-    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
     PubInv_logo();
     }   else{
             } 
@@ -843,7 +842,7 @@ module LED_faceplate(height_mm) {
 
         translate([
             LED_positions[i][0] - LED_number*2,
-            -wall_mm/2,
+            -wall_mm/2+.15,
             LED_positions[i][1]
         ])
 
@@ -964,13 +963,12 @@ module generic_component (height_mm) {
     m2_screw_anchor();
     
 if (PI_LOGO) {         
-    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
-    PubInv_logo();
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])PubInv_logo();
     }   else{
             } 
         
@@ -1036,8 +1034,8 @@ module render() {
             
             if (RENDER_FACE){
                 translate([-buckle_case_length/2, depth_mm/2-wall_mm/2, generic_component_default_height/2+(dt_height)/2])
-                rotate([180,0,0])
-                blank_face_plate(generic_component_default_height);
+                rotate([180,180,0])
+                LED_faceplate(generic_component_default_height);
             }
             // Exploded Preview
             if (EXAMPLE_EXPLODED){
@@ -1112,3 +1110,5 @@ if (USE_RENDER_KNIFE) {
 } else {
     render();
 }
+
+PublicInvention_logo();
