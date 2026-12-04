@@ -30,13 +30,13 @@ RENDER_TOP = 1;
 RENDER_FACE = 0;
 RENDER_FIT_TEST = 0;
 RENDER_FIRST = 0;
-RENDER_SECOND = 0;
+RENDER_SECOND = 1;
 RENDER_MALE_BUCKLE=0;
 RENDER_FEMALE_BUCKLE=0;
 USE_RENDER_KNIFE = 0;
 V_PRONGS = 1; // Theoretically, makes prongs more flexible
 // Use this to scale for small, test prints...
-GLOBAL_SCALE_DOWN = 1; // default = 1;
+GLOBAL_SCALE_DOWN = 2; // default = 1;
 
 // Components macro dimenstions
 height= 100;
@@ -82,8 +82,8 @@ anchor_ri_ns=anchor_ri*GLOBAL_SCALE_DOWN;
 faceplate_margin_mm=0.2;
 
 logo_height_mm = 1;
-logo_dim_x = 9;
-logo_dim_y = 9;
+logo_dim_x = 7;
+logo_dim_y = 7;
 
 // These concern chamfering
 cap_margin_mm = 4;
@@ -642,6 +642,7 @@ module generic_female_buckle(height_mm) {
 
 module PubInv_logo(){
     rotate([90,0,-90])
+    color("#003e00")
     linear_extrude(height = logo_height_mm)
     resize([logo_dim_x,logo_dim_y], auto=true)
     import("RSVG_LOGO_PUBINV.svg", center=true);
@@ -650,7 +651,7 @@ module PubInv_logo(){
 
 module PI_logo(){
     rotate([90,0,-90])
-    color("#97CDD8")
+    color("#003e00")
     linear_extrude(height = logo_height_mm)
     resize([logo_dim_x,logo_dim_y], auto=true)
     import("RSVG_LOGO_PI.svg", center=true);
@@ -661,7 +662,7 @@ module top_end_plate(
     difference() {
         translate([(-prong_length-clip_clasp_length)/2,0,0])
         intersection() {
-
+      
         vertical_corner_chamfer(top_plate_length,       depth_mm, cap_height_mm - cap_fit_margin, corner_radius_mm      , fillet_fn);
 
         horizontal_top_chamfer( top_plate_length,       depth_mm, cap_height_mm - cap_fit_margin,                      horizontal_radius_mm,                       fillet_fn);
@@ -690,18 +691,18 @@ module top_end_plate(
         dt_height + cap_margin_mm-1])
     
     
-    if (V_PRONGS) {
+if (V_PRONGS) {
     v_male_buckle();
     }    else {
     male_buckle();
               }
               
-    if (PI_LOGO) {         
+if (PI_LOGO) {         
     translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
     PI_logo();
     }   else{
             }  
-    if (PUB_INV_LOGO) {         
+if (PUB_INV_LOGO) {         
     translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
     PubInv_logo();
     }   else{
@@ -961,6 +962,17 @@ module generic_component (height_mm) {
     translate([-xb-x+xd, y, zb-z+zd])
     rotate([0,-90,0])
     m2_screw_anchor();
+    
+if (PI_LOGO) {         
+    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
+    PI_logo();
+    }   else{
+            }  
+if (PUB_INV_LOGO) {         
+    translate([-width_mm/2, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
+    PubInv_logo();
+    }   else{
+            } 
         
 }
 
@@ -1007,7 +1019,6 @@ module render() {
              // Second component
 
               translate([0,0,50])
-              color("green")
               generic_component(MIN_COMPONENT_HEIGHT);
                 translate([-buckle_case_length/2, depth_mm/2-wall_mm/2, generic_component_default_height+MIN_COMPONENT_HEIGHT/2+(dt_height)/2])
                 rotate([180,180,0])
@@ -1020,7 +1031,6 @@ module render() {
             if (RENDER_TOP) {
                 // Top cap
                 translate([-50,0,generic_component_default_height+MIN_COMPONENT_HEIGHT])
-                color("gray")
                 top_end_plate();
             }
             
