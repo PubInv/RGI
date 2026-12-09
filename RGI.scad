@@ -122,6 +122,14 @@ buckle_width  = depth_mm-2*clip_width; // Buckle dimension based on the inner wi
 buckle_height = 9;
 buckle_length = 50;
 
+// Finger indentation dimensions
+finger_indent_x_scale = lock_width * 1.5; 
+finger_indent_y_scale = wall_mm * 2;
+finger_indent_z_scale = lock_length + lock_offset;
+
+finger_indent_x = finger_indent_x_scale / 2;
+finger_indent_z = buckle_height - lock_width;
+
 // ============================================================
 // Prong Dimensions
 // ============================================================
@@ -401,56 +409,21 @@ module locking_mechanism(){
 // ---------------------------------------------------------
 
 // Ask AI if this can be rewritten using BOSL
-module vertical_corner_chamfer(
-size_x,
-    size_y,
-    size_z,
-    corner_radius_mm,
-    fn = 64) 
+module vertical_corner_chamfer( size_x, size_y, size_z,corner_radius_mm, fn = 64) 
 {
-
     linear_extrude(height = size_z)
-        offset(r = corner_radius_mm, $fn = fn)
-            offset(delta = -corner_radius_mm)
-                square(
-                    [
-                        size_x,
-                        size_y
-                    ],
-                    center = true
-                );
+    offset(r = corner_radius_mm, $fn = fn)
+    offset(delta = -corner_radius_mm)
+    square([size_x, size_y], center =true);
 }
 
-module horizontal_top_chamfer(
-    size_x,
-    size_y,
-    size_z,
-    radius,
-    fn = 64
+module horizontal_top_chamfer( size_x, size_y, size_z, radius, fn = 64
 ) {
-    cuboid(
-        [size_x, size_y, size_z],
-        rounding = radius,
-        edges = TOP,
-        anchor = BOTTOM,
-        $fn = fn
-    );
+    cuboid([size_x, size_y, size_z], rounding = radius, edges = TOP, anchor = BOTTOM,$fn = fn);
 }
-
-module horizontal_bottom_chamfer(
-    size_x,
-    size_y,
-    size_z,
-    radius,
-    fn = 64
-) {
-    cuboid(
-        [size_x, size_y, size_z],
-        rounding = radius,
-        edges = BOTTOM,
-        anchor = BOTTOM,
-        $fn = fn
-    );
+module horizontal_bottom_chamfer(size_x, size_y, size_z, radius, fn = 64) {
+    
+    cuboid([size_x, size_y, size_z], rounding = radius, edges = BOTTOM, anchor = BOTTOM, $fn = fn);
 }
 
 
