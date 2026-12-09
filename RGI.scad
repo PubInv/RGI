@@ -82,7 +82,7 @@ anchor_ri_ns=anchor_ri*GLOBAL_SCALE_DOWN;
 faceplate_margin_mm=0.2;
 
 logo_height_mm = 1;
-logo_dim_x = 7;
+logo_dim_x = 10.5;
 logo_dim_y = 7;
 
 // These concern chamfering
@@ -697,12 +697,12 @@ if (V_PRONGS) {
               }
               
 if (PI_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, cap_height_mm-logo_dim_y/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, cap_height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, cap_height_mm-logo_dim_y/1.1])          
     PubInv_logo();
     }   else{
             } 
@@ -963,12 +963,12 @@ module generic_component (height_mm) {
     m2_screw_anchor();
     
 if (PI_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, height_mm-logo_dim_y/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_y/1.1, height_mm-logo_dim_x/1.1])PubInv_logo();
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, height_mm-logo_dim_y/1.1])PubInv_logo();
     }   else{
             } 
         
