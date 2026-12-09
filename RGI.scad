@@ -25,12 +25,12 @@ PI_LOGO = 0;
 PUB_INV_LOGO = 1;
 EXAMPLE_EXPLODED = 0; // render exploded sample components
 EXAMPLE_ASSEMBLED = 0; // render example assebled components
-RENDER_BOTTOM = 1;
-RENDER_TOP = 1;
+RENDER_BOTTOM = 0;
+RENDER_TOP = 0;
 RENDER_FACE = 1;
 RENDER_FIT_TEST = 0;
 RENDER_FIRST = 1;
-RENDER_SECOND = 0;
+RENDER_SECOND = 1;
 RENDER_MALE_BUCKLE=0;
 RENDER_FEMALE_BUCKLE=0;
 USE_RENDER_KNIFE = 0;
@@ -122,13 +122,6 @@ buckle_width  = depth_mm-2*clip_width; // Buckle dimension based on the inner wi
 buckle_height = 9;
 buckle_length = 50;
 
-// Finger indentation dimensions
-finger_indent_x_scale = lock_width * 1.5; 
-finger_indent_y_scale = wall_mm * 2;
-finger_indent_z_scale = lock_length + lock_offset;
-
-finger_indent_x = finger_indent_x_scale / 2;
-finger_indent_z = buckle_height - lock_width;
 
 // ============================================================
 // Prong Dimensions
@@ -149,6 +142,7 @@ buckle_case_length = prong_length + clip_clasp_length;
 // Slit dimensions
 slit_width = 4;
 slit_margin = 20; 
+
  
 module BOSL2_socket(dt_width, height, dt_height) {
     cuboid([0, 0, 0]) {
@@ -212,7 +206,13 @@ lock_offset = 1.5; // the latching angle (decrease for smaller locking angle)
 
 
 
+// Finger indentation dimensions
+finger_indent_x_scale = lock_width * 1.5; 
+finger_indent_y_scale = wall_mm * 2;
+finger_indent_z_scale = lock_length + lock_offset;
 
+finger_indent_x = finger_indent_x_scale / 2;
+finger_indent_z = buckle_height - lock_width;
 
 // ============================================================
 // Rounded Edges
@@ -427,30 +427,36 @@ module horizontal_bottom_chamfer(size_x, size_y, size_z, radius, fn = 64) {
 }
 
 
-// TODO: Rewrite with fewer magic numbers
+
 module finger_indentation_knife() {
-// scaled to make an oval/ellipse instead of pure circle
-    scale([7.5, 4, 11.5])
+    // Scaled to make an oval/ellipse instead of a pure circle
+    scale([finger_indent_x_scale, finger_indent_y_scale, finger_indent_z_scale])
         linear_extrude(height = .66)
             circle(r = 1, $fn = 100);
 }
 
-module finger_indentation() { 
+
+module finger_indentation() {
     difference() {
-        scale([7.5, 4, 11.5])
+        scale([ finger_indent_x_scale, finger_indent_y_scale,finger_indent_z_scale])
         linear_extrude(height = .6)
-            circle(r = 1, $fn = 100);
-        
-        translate([0,wall_mm,0])
-        scale([7.5, 4, 11.5])
+        circle(r = 1, $fn = 100);
+
+        translate([0, wall_mm, 0])
+        scale([ finger_indent_x_scale,
+finger_indent_y_scale, finger_indent_z_scale])
         linear_extrude(height = .6)
-            circle(r = 1, $fn = 100);
-        
+        circle(r = 1, $fn = 100);
     }
 }
+module finger_indentation_cutout() {
+    scale([ finger_indent_x_scale,finger_indent_y_scale, finger_indent_z_scale])
+    linear_extrude(height = 2)
+    circle(r = 1, $fn = 100);
+}
+
 
 module generic_female_buckle(height_mm) {
-
 
     difference() {
 
@@ -472,43 +478,24 @@ module generic_female_buckle(height_mm) {
                 fillet_fn
             );
         }
-        
-   // Interior cavity + open negative-X wall
-        translate([
-        -buckle_case_length/2-.1,
-        -depth_mm/2 + wall_mm,
-      0
-        ])
-        cube([
-        buckle_case_length - wall_mm+.1,
-        depth_mm - 2*wall_mm,
-        height_mm - wall_mm
-        ]);
-        
-        // TODO: Remove these "magic numbers"
-        Z_TRANSLATE = 4; // this is to give more space for the fingers
-        translate([3.75,depth_mm/2,Z_TRANSLATE])
-        scale([7.5, 4,11.5]) 
-        linear_extrude(height =2)
-        circle(r = 1, $fn = 100);
-        translate([3.75,-depth_mm/2,Z_TRANSLATE])
-        scale([7.5, 4,11.5]) 
-        linear_extrude(height =2)
-        circle(r = 1, $fn = 100); 
-    //
-//        translate([3.75,depth_mm/2,5])
-//        finger_indentation_knife();
-//        
-//        translate([3.75,-depth_mm/2,5])
-//        finger_indentation_knife();
+
+        // Interior cavity + open negative-X wall
+        translate([-buckle_case_length/2-.1, -depth_mm/2 + wall_mm, 0])
+        cube([buckle_case_length - wall_mm+.1,  depth_mm - 2*wall_mm, height_mm - wall_mm]);
+
+        // Finger indentation cutouts
+        translate([finger_indent_x, depth_mm/2, finger_indent_z])
+        finger_indentation_cutout();
+
+        translate([finger_indent_x, -depth_mm/2, finger_indent_z])
+        finger_indentation_cutout();
     }
-    
-    // These two adds back material to seal up the finger 
-    // indentation when the component is buckled.
-    translate([3.75,depth_mm/2-wall_mm,4])
+
+    // Add back material to seal the finger indentations when the component is buckled.
+    translate([finger_indent_x, depth_mm/2-wall_mm, finger_indent_z])
     finger_indentation();
-    
-    translate([3.75,-depth_mm/2+wall_mm,4])
+
+    translate([finger_indent_x, -depth_mm/2+wall_mm, finger_indent_z])
     rotate([0,0,180])
     finger_indentation();
 }
