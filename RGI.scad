@@ -83,9 +83,7 @@ faceplate_margin_mm=0.2;
 
 logo_height_mm = 1;
 logo_dim_x = 10.5;
-logo_dim_y = 7;
-logo_dim_x_PI = 7;
-logo_dim_y_PI = 7;
+logo_dim_y = 10.5;
 
 // These concern chamfering
 cap_margin_mm = 4;
@@ -513,7 +511,7 @@ module PI_logo(){
     rotate([90,0,-90])
     color("#003e00")
     linear_extrude(height = logo_height_mm)
-    resize([logo_dim_x_PI,logo_dim_y_PI], auto=true)
+    resize([logo_dim_x,logo_dim_y], auto=true)
     import("RSVG_LOGO_PI.svg", center=true);
     
     }
@@ -558,12 +556,12 @@ if (V_PRONGS) {
               }
               
 if (PI_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x_PI/1.1, cap_height_mm-logo_dim_y_PI/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.1, cap_height_mm-logo_dim_y/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, cap_height_mm-logo_dim_y/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.1, cap_height_mm-logo_dim_y/1.1])          
     PubInv_logo();
     }   else{
             } 
@@ -824,12 +822,12 @@ module generic_component (height_mm) {
     m2_screw_anchor();
     
 if (PI_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x_PI/1.1, height_mm-logo_dim_y_PI/1.1])          
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.1, height_mm-logo_dim_y/1.1])          
     PI_logo();
     }   else{
             }  
 if (PUB_INV_LOGO) {         
-    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.5, height_mm-logo_dim_y/1.1])PubInv_logo();
+    translate([-width_mm/2+.15, depth_mm/2-logo_dim_x/1.1, height_mm-logo_dim_y/1.1])PubInv_logo();
     }   else{
             } 
         
