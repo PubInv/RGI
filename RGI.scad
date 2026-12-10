@@ -680,11 +680,11 @@ module LED_cutout(){
 
 module LED_faceplate(height_mm) {
     LED_positions = [
-    [-12, -8],
-    [-6, 0],
-    [0, 8],
-    [6, 0],
-    [12, -8]
+    [-28, 0],
+    [-14, 0],
+    [0, 0],
+    [14, 0],
+    [28, 0]
 ];
     union() {
     difference() {
