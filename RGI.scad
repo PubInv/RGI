@@ -30,9 +30,7 @@ RENDER_TOP = 0;
 RENDER_FACE = 1;
 RENDER_FIT_TEST = 0;
 RENDER_FIRST = 1;
-RENDER_SECOND = 1;
-RENDER_MALE_BUCKLE=0;
-RENDER_FEMALE_BUCKLE=0;
+RENDER_SECOND = 0;
 USE_RENDER_KNIFE = 0;
 V_PRONGS = 1; // Theoretically, makes prongs more flexible
 // Use this to scale for small, test prints...
@@ -406,7 +404,7 @@ module locking_mechanism(){
 // Top and bottom faces remain square for mating.
 // ---------------------------------------------------------
 
-// Ask AI if this can be rewritten using BOSL
+
 module vertical_corner_chamfer( size_x, size_y, size_z,corner_radius_mm, fn = 64) 
 {
     linear_extrude(height = size_z)
@@ -849,14 +847,8 @@ module render() {
     scale([1/GLOBAL_SCALE_DOWN,1/GLOBAL_SCALE_DOWN,1/GLOBAL_SCALE_DOWN])
     union() {
         if (RENDER) { 
-            if (RENDER_MALE_BUCKLE)
-                translate([200,0,0])
-                male_buckle();
             
-            if (RENDER_FEMALE_BUCKLE)
-                rotate([0,0,180])
-                translate([-275,-38,0]) // space out for looks
-                female_buckle();
+            // space out for looks
            
 
             if (RENDER_BOTTOM) {
